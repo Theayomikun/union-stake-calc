@@ -1,0 +1,85 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Union Staking Calculator&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: Arial, sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    input {
+      width: 80%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background: #00c853;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #009624;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;h2&gt;Union Staking Rewards Calculator&lt;/h2&gt;
+    &lt;p&gt;APY: &lt;strong&gt;8658%&lt;/strong&gt;&lt;/p&gt;
+    &lt;input type="number" id="stakeAmount" placeholder="Enter staked amount ($U)"&gt;
+    &lt;button onclick="calculateRewards()"&gt;Calculate&lt;/button&gt;
+    &lt;div class="result" id="result"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    function calculateRewards() {
+      const apy = 8658; // %
+      const weeks = 1;
+      const stake = parseFloat(document.getElementById("stakeAmount").value);
+
+      if (isNaN(stake) || stake &lt;= 0) {
+        document.getElementById("result").innerHTML = "Enter a valid stake amount.";
+        return;
+      }
+
+      // Weekly rate = APY / 52
+      const weeklyRate = apy / 100 / 52;
+      const rewards = stake * weeklyRate * weeks;
+      const total = stake + rewards;
+
+      document.getElementById("result").innerHTML = `
+        In ${weeks} week:&lt;br&gt;
+        Rewards: &lt;span style="color:#00c853"&gt;${rewards.toFixed(2)} $U&lt;/span&gt;&lt;br&gt;
+        Total: &lt;span style="color:#00c853"&gt;${total.toFixed(2)} $U&lt;/span&gt;
+      `;
+    }
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
